@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container" id="app">
+    
+    <!-- ==================== 1. ГЛАВНЫЙ ЭКРАН ==================== -->
+    <div class="screen active" id="homeScreen">
+      <div class="header">
+        <button class="icon-btn" id="openLocationsBtn" title="Управление городами">+</button>
+              <div class="city-info">
+        <div class="city-title-row">
+          <div class="city-name" id="cityName">Бишкек</div>
+          <button class="fav-star-btn" id="favStarBtn" title="В избранное">★</button>
+        </div>
+        <div class="dots" id="cityDots"></div>
+      </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="geoBtn" title="Мое местоположение">📍</button>
+          <button class="icon-btn" id="openSettingsBtn" title="Настройки">⋮</button>
+        </div>
+      </div>
+
+      <!-- Текущая погода -->
+      <div class="current-weather">
+        <div class="weather-icon-big" id="currentIcon">⛅</div>
+        <div>
+          <div class="date-text" id="currentDate">Загрузка...</div>
+          <div class="temp-big" id="currentTemp">--°</div>
+          <div class="condition-text" id="currentCondition">Обновление данных</div>
+        </div>
+      </div>
+
+      <!-- Детали 2x2 -->
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-icon">💨</span>
+          <div>
+            <div class="detail-value" id="windVal">-- km/h</div>
+            <div class="detail-label">Ветер</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🌧️</span>
+          <div>
+            <div class="detail-value" id="rainProbVal">--%</div>
+            <div class="detail-label">Шанс осадков</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">🌡️</span>
+          <div>
+            <div class="detail-value" id="pressureVal">-- mbar</div>
+            <div class="detail-label">Давление</div>
+          </div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-icon">💧</span>
+          <div>
+            <div class="detail-value" id="humidityVal">--%</div>
+            <div class="detail-label">Влажность</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Совет что надеть -->
+      <div class="outfit-advice">
+        <div class="outfit-icon" id="outfitIcon">🧥</div>
+        <div id="outfitText">Анализируем погоду для совета по одежде...</div>
+      </div>
+
+      <!-- Почасовой прогноз -->
+      <div class="hourly-section">
+        <div class="section-title" id="hourlyTitle">Сегодня</div>
+        <div class="hourly-list" id="hourlyList"></div>
+      </div>
+
+      <!-- Нижняя панель прогноза на 7 дней -->
+      <div class="forecast-drawer">
+        <button class="drawer-toggle" id="toggle7Days">
+          <span>Прогноз на 7 дней</span>
+          <span id="drawerArrow">⌄</span>
+        </button>
+        <div class="daily-list" id="dailyList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. ЭКРАН УПРАВЛЕНИЯ ЛОКАЦИЯМИ ==================== -->
+    <div class="screen sub-screen" id="locationsScreen">
+      <div class="sub-header">
+        <button class="back-btn" id="backFromLocations">←</button>
+        <h2>Manage location</h2>
+        <div style="width: 32px;"></div>
+      </div>
+
+      <div class="search-bar-white">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="citySearchInput" placeholder="Search Your City" />
+        <button id="clearSearchBtn" class="clear-btn" style="display:none;">✕</button>
+      </div>
+
+      <!-- Результаты поиска -->
+      <div id="searchResultsList" class="location-cards"></div>
+
+      <!-- Избранные города (белые карточки как на макете) -->
+      <div id="savedLocationsList" class="location-cards"></div>
+    </div>
+
+    <!-- ==================== 3. ЭКРАН НАСТРОЕК (SETTING) ==================== -->
+    <div class="screen sub-screen" id="settingsScreen">
+      <div class="sub-header">
+        <button class="back-btn" id="backFromSettings">←</button>
+        <h2>Setting</h2>
+        <div style="width: 32px;"></div>
+      </div>
+
+      <div class="settings-group-title">UNIT</div>
+      <div class="settings-list">
+        <div class="setting-row" id="toggleTempUnit">
+          <span>Temperature unit</span>
+          <span class="setting-value" id="tempUnitLabel">°C</span>
+        </div>
+        <div class="setting-row" id="toggleWindUnit">
+          <span>Wind speed unit</span>
+          <span class="setting-value" id="windUnitLabel">km/h</span>
+        </div>
+        <div class="setting-row" id="togglePressureUnit">
+          <span>Atmospheric pressure unit</span>
+          <span class="setting-value" id="pressureUnitLabel">mbar</span>
+        </div>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="settings-group-title">EXTRA</div>
+      <div class="settings-list">
+        <div class="setting-row" id="aboutBtn">
+          <span>About</span>
+        </div>
+        <div class="setting-row" id="privacyBtn">
+          <span>Privacy policy</span>
+        </div>
+      </div>
+
+      <div id="infoBox" class="info-box" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <script src="java.js"></script>
+
+</body>
+</html>
