@@ -232,15 +232,17 @@ body {
   flex: 1;
   text-align: center;
   padding: 10px 4px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
+  
+  .hourly-item {
+  flex: 1;
+  text-align: center;
+  padding: 10px 4px;
 }
 
 .hourly-item.now {
-  background: rgba(255, 255, 255, 0.24);
   font-weight: 600;
 }
-
+  
 .hourly-time {
   font-size: 12px;
   margin-bottom: 6px;
